@@ -371,3 +371,49 @@ if corr_path.exists():
     st.dataframe(corr.style.format("{:.3f}"), width="stretch")
 else:
     st.info("Correlation matrix not found yet. Run `python run_pipeline.py --step correlation`.")
+from pathlib import Path
+import tempfile
+import cv2
+import numpy as np
+import pandas as pd
+import streamlit as st
+
+from src.realtime_monitor import (
+    Segmenter,
+    run_recorded_video,
+    save_monitoring_results
+)
+
+ROOT = Path(__file__).resolve().parent
+OUT = ROOT / "outputs"
+VIDEO_DIR = ROOT / "data" / "videos"
+MAPPING_PATH = ROOT / "data" / "metadata" / "video_experiment_mapping.csv"
+
+st.set_page_config(page_title="DED Melt Pool Monitor", page_icon="🔬", layout="wide")
+st.title("🔬 DED Melt Pool Monitoring")
+st.caption("Recorded-video monitoring simulation • IN718 DED experimental dataset")
+st.info(
+    "Research prototype using recorded experimental videos. Otsu is the baseline "
+    "segmentation method; unsupervised anomaly indicators are not confirmed defects."
+)
+
+
+@st.cache_data(show_spinner=False)
+def load_csv(name):
+    path = OUT / name
+    if not path.exists():
+        return pd.DataFrame()
+    try:
+        return pd.read_csv(path)
+    except Exception as exc:
+        st.warning(f"Could not read {name}: {exc}")
+        return pd.DataFrame()
+
+
+def numeric(value, digits=2, suffix=""):
+    try:
+        if pd.isna(value):
+            return "Not available"
+        return f"{float(value):,.{digits}f}{suffix}"
+    except (TypeError, ValueError):
+        return "Not available"
