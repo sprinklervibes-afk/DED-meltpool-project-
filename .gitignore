@@ -1,0 +1,41 @@
+
+# Python virtual environment
+.venv/
+venv/
+env/
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Sensitive information
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+
+# Temporary files
+*.log
+*.tmp
+
+# Windows and system files
+Thumbs.db
+.DS_Store
+# Virtual environments
+.venv*/
+venv*/
+
+# Python cache in all folders
+**/__pycache__/
+**/*.pyc
+
+# Experimental raw videos
+data/videos/*
+# Generated experimental frames
+data/frames/
+
+# Generated processed data
+data/processed/
+
+# Temporary annotation outputs
+data/polygon_batches/

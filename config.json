@@ -1,0 +1,17 @@
+{
+  "sample_fps": 10.0,
+  "roi": null,
+  "use_unet_if_available": true,
+  "window_seconds": [
+    0.1,
+    0.5,
+    1.0
+  ],
+  "stability_weights": [
+    0.25,
+    0.25,
+    0.25,
+    0.25
+  ],
+  "random_state": 42
+}

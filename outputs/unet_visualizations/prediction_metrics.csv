@@ -1,0 +1,11 @@
+sample,video_id,dice,iou
+sample_001.png,video_15,0.0009,0.0009
+sample_002.png,video_15,0.8934,0.8079
+sample_003.png,video_15,0.882,0.79
+sample_004.png,video_15,0.9113,0.8377
+sample_005.png,video_15,0.8876,0.7987
+sample_006.png,video_16,0.95,0.9054
+sample_007.png,video_16,0.812,0.6857
+sample_008.png,video_16,0.8045,0.675
+sample_009.png,video_16,0.7674,0.625
+sample_010.png,video_16,0.9188,0.8503

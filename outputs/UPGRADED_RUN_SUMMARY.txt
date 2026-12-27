@@ -1,0 +1,48 @@
+DED MELT POOL PROJECT — DASHBOARD REPAIR AND VALIDATION
+======================================================
+
+Dashboard repair
+----------------
+- Fixed frame filename parsing in src/pipeline.py.
+- The previous regular expression failed to read frame numbers and timestamps,
+  causing NaN chart time axes and feature rows indexed by row order rather than
+  original video frame number.
+- Rebuilt frame_features.csv and frame_features_with_msi.csv from the existing
+  1,800 processed samples without re-extracting or altering source videos.
+- Rebuilt process-parameter correlation outputs using the verified mapping.
+- Rebuilt anomaly outputs for the corrected feature rows.
+- Updated app.py to match the pipeline's Gaussian + median + CLAHE + Otsu
+  preprocessing, select the nearest sampled feature frame, display geometry,
+  optical features, MSI trends, verified experiment conditions, anomaly flags,
+  and correlation results.
+
+Validated outputs
+-----------------
+- Unique videos: 16
+- Sampled feature rows: 1,800
+- Timestamp values missing: 0
+- Valid Otsu masks: 1,590 / 1,800
+- MSI_0.1s populated rows: 1,558
+- MSI_0.5s populated rows: 1,602
+- MSI_1.0s populated rows: 1,629
+- Verified experiment IDs joined: 16
+- Process-parameter feature rows: 1,800
+- Anomaly algorithms: Isolation Forest, One-Class SVM, Autoencoder
+
+Important scientific notes
+-------------------------
+- Source video metadata reports unusually high FPS values (~800). Confirm the
+  original camera/export timing before interpreting timestamps as physical time.
+- Otsu masks are baseline segmentation outputs, not ground-truth annotations.
+- MSI is a relative index normalized within each video, not a universal physical
+  stability threshold. Initial values are unavailable while temporal windows warm up.
+- Anomaly flags are unsupervised outlier indicators, not confirmed defect labels.
+- Pixel dimensions are not converted to mm because no calibrated pixel-to-mm
+  scale is included in this package.
+
+Run dashboard
+-------------
+1. Open the project folder in VS Code.
+2. Activate the project's .venv.
+3. Install dependencies if needed: python -m pip install -r requirements.txt
+4. Start: python -m streamlit run app.py

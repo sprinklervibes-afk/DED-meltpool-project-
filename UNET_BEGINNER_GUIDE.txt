@@ -1,0 +1,108 @@
+U-NET SEGMENTATION: BEGINNER GUIDE (WINDOWS)
+===========================================
+
+IMPORTANT
+---------
+You currently have 16 recorded videos and extracted frames, but no human-
+annotated ground-truth masks. Therefore U-Net cannot be trained honestly yet.
+Otsu masks are only suggestions/baselines. Do not treat them as ground truth.
+
+WHAT YOU WILL DO
+----------------
+1. Install PyTorch in your existing project virtual environment.
+2. Open the annotation tool. It shows selected frames from each video.
+3. Draw a polygon tightly around the visible melt-pool region.
+4. Save each mask. Repeat across different videos and process conditions.
+5. Check the dataset.
+6. Train U-Net and evaluate it on videos not used for training.
+
+STEP 1 — OPEN THE PROJECT FOLDER
+--------------------------------
+Open the folder containing app.py in VS Code. In the VS Code terminal, make
+sure the prompt begins with (.venv). If it does not, activate it:
+    .venv\Scripts\activate
+
+STEP 2 — INSTALL U-NET REQUIREMENTS
+----------------------------------
+Run:
+    python -m pip install --upgrade pip
+    python -m pip install -r requirements-unet.txt
+
+If PyTorch installation fails on Python 3.14, do not keep retrying random
+commands. Send the complete error screenshot. A compatible Python 3.11/3.12
+environment may be needed depending on the PyTorch wheel available.
+
+STEP 3 — CHECK EXTRACTED FRAMES
+-------------------------------
+The project ZIP already contains extracted frames. Check that this folder
+exists and contains video subfolders:
+    data\frames\
+If it is empty, run:
+    python run_pipeline.py --step extract --sample-fps 1
+
+STEP 4 — ANNOTATE FRAMES
+------------------------
+Run:
+    python annotate_batch.py --per-video 10
+A window opens with one frame at a time.
+- LEFT CLICK: place polygon points around the visible melt-pool region.
+- ENTER: close/save the polygon mask.
+- N: skip this frame if the melt pool is not visible or ambiguous.
+- R: clear points and start that frame again.
+- ESC: stop; already saved masks remain saved.
+
+Annotation rules:
+- Trace the visible melt-pool boundary, not the whole bright background.
+- Do not include glare, sparks, reflections or unrelated hot regions unless
+  they are genuinely part of the melt pool definition agreed for the study.
+- Use the same definition consistently across every video.
+- If the boundary is unclear, press N rather than guessing.
+- Review every saved mask. A mask is ground truth only after human review.
+
+The first run offers up to 10 evenly spaced frames per video (up to 160 total).
+This is a starting batch, not a requirement to label all 160 immediately.
+Aim for 100-200 carefully reviewed masks across many videos and conditions.
+For stronger evaluation, annotate examples from at least 8-10 videos if possible.
+
+STEP 5 — CHECK MASKS
+--------------------
+Run:
+    python check_unet_dataset.py
+Each mask must have the same relative folder and filename as its source image:
+    data\frames\VIDEO_FOLDER\frame_name.png
+    data\masks\VIDEO_FOLDER\frame_name.png
+The mask should be black background (0) and white melt-pool region (255).
+
+STEP 6 — TRAIN U-NET
+--------------------
+Run:
+    python train_unet.py --epochs 40
+Training uses a video-level split so frames from one video do not leak into
+both training and test sets. It saves the best validation checkpoint to
+models\unet.pth and held-out test metrics to models\unet_test_metrics.json.
+
+STEP 7 — VIEW TEST METRICS
+--------------------------
+Run:
+    python evaluate_unet.py
+Report the held-out Dice and IoU only after checking the masks and test videos.
+If the score is poor, add more diverse, carefully corrected annotations and
+train again. Do not claim a good result merely because training loss falls.
+
+STEP 8 — USE IT IN THE DASHBOARD
+--------------------------------
+The project dashboard/pipeline looks for:
+    models\unet.pth
+After the checkpoint is created, restart the dashboard. Confirm it labels
+segmentation as trained U-Net, not Otsu baseline. Compare predictions against
+manual masks before presenting the model as validated.
+
+RESEARCH CAUTIONS
+-----------------
+- This is segmentation of the visible image region, not a direct measurement
+  of physical melt-pool dimensions unless camera calibration is available.
+- Frames from the same video are correlated. Keep test videos separate.
+- Pixel-level masks need a clear, consistent annotation definition.
+- The current basic U-Net uses grayscale 256x256 input. It is a baseline model.
+- A high test score does not prove physical correctness; inspect overlays.
+- Do not invent annotation masks or claim U-Net is trained before training.

@@ -1,0 +1,17 @@
+VIDEO-TO-EXPERIMENT MAPPING CONFIRMED
+====================================
+The user explicitly confirmed that the 16 video-to-experiment matches in
+VERIFIED_MAPPING_WORKSHEET.xlsx are verified.
+
+The canonical mapping is video_experiment_mapping.csv.
+Each V01-V16 ID was resolved to the corresponding exact video filename in
+data/videos. Correlation analysis was rerun successfully.
+
+Correlation output:
+- features_with_process_parameters.csv
+- correlation_matrix.csv
+- correlation_heatmap.png
+
+The analysis contains 1,800 sampled-frame rows joined to experiment parameters.
+The results are associations, not proof of causation. The video FPS metadata
+still requires verification against the original recording/export settings.

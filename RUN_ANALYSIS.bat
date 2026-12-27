@@ -1,0 +1,13 @@
+@echo off
+call .venv\Scripts\activate
+echo Step 1: Extracting frames at 10 fps...
+python run_pipeline.py --step extract --sample-fps 10
+echo Step 2: Preprocessing and Otsu baseline...
+python run_pipeline.py --step process
+echo Step 3: Extracting features and calculating MSI...
+python run_pipeline.py --step features
+echo Step 4: Running anomaly detection...
+python run_pipeline.py --step anomaly
+echo.
+echo Done. Start dashboard with RUN_DASHBOARD.bat
+pause
