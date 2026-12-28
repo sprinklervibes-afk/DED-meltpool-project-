@@ -1,16 +1,6 @@
 DED MELT POOL PROJECT — BEGINNER START GUIDE
 ============================================
 
-WHAT IS INCLUDED
-- 16 unique experimental MP4 videos (exact duplicate uploads removed)
-- Your original Excel experiment table and mini-project assignment PDF
-- Python scripts for video metadata, frame extraction, preprocessing,
-  baseline segmentation, feature extraction, stability analysis,
-  parameter correlation, anomaly detection, and Streamlit monitoring
-- An optional U-Net training workflow and a simple mask annotation helper
-- A video-to-experiment mapping template
-
-IMPORTANT SCIENTIFIC LIMITATIONS
 1. The user has confirmed all 16 video-to-experiment matches. The canonical
    mapping is data/metadata/video_experiment_mapping.csv. The original video
    filenames are retained on disk; the dashboard displays friendly experiment
@@ -32,15 +22,15 @@ IMPORTANT SCIENTIFIC LIMITATIONS
 RECOMMENDED SETUP (Windows)
 1. Install Python 3.10 or 3.11 from https://www.python.org/downloads/
    During installation tick "Add Python to PATH".
-2. Extract this ZIP to a folder such as C:\DED_MeltPool_Project
-3. Open that folder in VS Code, or open Command Prompt in that folder.
-4. Create an environment:
+
+2. Open that folder in VS Code, or open Command Prompt in that folder.
+3. Create an environment:
       py -3.11 -m venv .venv
       .venv\Scripts\activate
-5. Install packages:
+4. Install packages:
       python -m pip install --upgrade pip
       pip install -r requirements.txt
-6. Start with:
+5. Start with:
       python run_pipeline.py
 
 RUN THE PROJECT
@@ -113,36 +103,5 @@ HOW TO USE THE UPGRADED DASHBOARD
 6. Run RUN_ANALYSIS.bat after changing the sample rate or if you want to
    regenerate the analysis outputs.
 
-SAFE UPGRADE
-Extract this upgraded ZIP into a NEW folder. Keep your previous project folder
-until you confirm the upgraded one works. Your original videos and spreadsheet
-are included again in this ZIP.
 
 
-MAPPING STATUS — CONFIRMED
-The user has confirmed the 16 matches in
-data/metadata/VERIFIED_MAPPING_WORKSHEET.xlsx. The canonical mapping has been
-written to data/metadata/video_experiment_mapping.csv and correlation outputs
-have been regenerated. You do not need to fill the mapping template again.
-
-
-TASK 8 — RECORDED-VIDEO REAL-TIME MONITORING
-- Open the dashboard with `streamlit run app.py`.
-- Expand “Task 8 — Real-Time Melt Pool Monitoring”.
-- Select a verified experiment, choose a frame limit and replay speed, then
-  press “Start Task 8 monitoring simulation”.
-- The app reads frames sequentially, preprocesses, segments, extracts features,
-  updates a rolling buffer, calculates MSI, scores anomalies, detects five
-  consecutive anomaly flags, displays a warning overlay, measures latency/FPS,
-  and saves a timestamped CSV under outputs/.
-- Read TASK8_GUIDE.md for operation-by-operation details and limitations.
-
-TASK 8 VALIDATION STATUS
-- Sequential replay, preprocessing, feature extraction, temporal buffer, MSI,
-  saved-model anomaly scoring, persistence warning, visual overlay, latency/FPS
-  measurement and timestamped CSV logging are implemented.
-- The trained U-Net checkpoint is NOT present because no human-annotated masks
-  are supplied in data/masks/. The app transparently uses Otsu baseline until
-  masks are annotated and `python train_unet.py --epochs 25` is run.
-- Reported source FPS is unusually high and must be checked against the original
-  camera/export settings before interpreting timestamps as physical time.
